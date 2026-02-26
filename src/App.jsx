@@ -9,8 +9,9 @@ import SkillsSection from './sections/SkillsSection.tsx';
 import AnimationWrapper from './components/AnimationWrapper.tsx';
 import { certifications } from './data/Certifications.tsx';
 import AOS from 'aos';
-import 'aos/dist/aos.css';// No topo do seu App.jsx ou index.jsx
-import Contato from './sections/Contacto.tsx';
+import 'aos/dist/aos.css';
+import Contato from './sections/Contacto.tsx'; 
+import ProjectsSection from './sections/ProjectsSection.tsx';
 
 import { useEffect } from 'react';
 
@@ -36,6 +37,10 @@ function App() {
 
         <AnimationWrapper delay={0.3}>
           <SkillsSection />
+        </AnimationWrapper>
+
+        <AnimationWrapper delay={0.4}>
+          <ProjectsSection />
         </AnimationWrapper>
 
         <AnimationWrapper delay={0.4}>

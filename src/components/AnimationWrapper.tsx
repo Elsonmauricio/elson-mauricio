@@ -1,8 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, ReactNode } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { motion, useAnimation } from 'framer-motion';
 
-const AnimationWrapper = ({ children, delay = 0.2 }) => {
+interface AnimationWrapperProps {
+  children: ReactNode;
+  delay?: number;
+}
+
+const AnimationWrapper = ({ children, delay = 0.2 }: AnimationWrapperProps) => {
   const controls = useAnimation();
   const [ref, inView] = useInView();
 

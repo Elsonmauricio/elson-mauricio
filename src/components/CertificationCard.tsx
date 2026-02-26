@@ -1,7 +1,23 @@
 import React from 'react';
 import './CertificationCard.css';
 
-const CertificationCard = ({ certification }) => {
+interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  image: string;
+  link?: string;
+}
+
+interface CertificationCardProps {
+  certification: Certification;
+}
+
+const CertificationCard = ({ certification }: CertificationCardProps) => {
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+    e.currentTarget.src = process.env.PUBLIC_URL + '/cert-placeholder.png';
+  };
+
   return (
     <div className="certification-card">
       <div className="certification-image-container">
@@ -9,9 +25,7 @@ const CertificationCard = ({ certification }) => {
           src={process.env.PUBLIC_URL + certification.image} 
           alt={certification.title}
           className="certification-image"
-          onError={(e) => {
-            e.target.src = process.env.PUBLIC_URL + '/cert-placeholder.png';
-          }}
+          onError={handleImageError}
         />
       </div>
       <div className="certification-details">
