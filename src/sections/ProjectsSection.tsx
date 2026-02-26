@@ -17,7 +17,7 @@ const ProjectsSection = () => {
     {
       title: "Flyfast",
       description: "Plataforma de e-commerce e logística desenvolvida para facilitar o comércio entre Luanda e Lisboa. O site oferece uma loja online integrada, rastreamento de encomendas em tempo real e visualização de rotas e tarifas de envio. O design prioriza simplicidade, velocidade e usabilidade, conectando clientes e fornecedores de forma rápida e eficiente.  Principais destaques: Marketplace responsivo e otimizado, Sistema de rastreio e gestão de envios, Integração de rotas internacionais e Experiência de usuário intuitiva",
-      image: "/project1/home.png",
+      image: "/project1/Home.png",
       liveLink: "https://www.flyfast-market.com",
       repoLink: "https://github.com/Elsonmauricio/FLYFAST",
       tags: ["React", "Node.js", "Firebase", "typescript", "Tailwind CSS", "React Router DOM 6"]
