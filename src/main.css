@@ -201,6 +201,7 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   text-align: justify;
   border-left: 2px solid var(--border-light);
   padding-left: 1rem;
+  transition: var(--transition);
 }
 
 /* ==========================================================================
@@ -464,9 +465,43 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
 /* ==========================================================================
    RESPONSIVIDADE
    ========================================================================== */
+@media (max-width: 900px) {
+  .project-card {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
 @media (max-width: 768px) {
-  .about-section, .project-card { grid-template-columns: 1fr; gap: 2rem; }
+  section { padding: 4rem 1.5rem; }
+  
+  .about-section, .project-card { 
+    grid-template-columns: 1fr; 
+    gap: 3rem; 
+  }
+
   .project-card:nth-child(even) { direction: ltr; }
+  
+  .project-info {
+    text-align: center;
+  }
+
+  .project-info h3 {
+    font-size: 1.6rem;
+  }
+
+  .project-details p {
+    text-align: center;
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border-light);
+    padding-top: 1rem;
+  }
+
+  .tags-container, .links-container {
+    justify-content: center;
+  }
+
   .profile .image-box { width: 100%; max-width: 300px; }
 
   /* Ajustes do Header para Mobile */
@@ -509,5 +544,24 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
 
   .certifications-grid {
     grid-template-columns: 1fr; /* Volta para 1 coluna em telas de telemóvel */
+  }
+
+  /* Ajuste do Mockup para Telas Pequenas */
+  .phone-mockup {
+    width: 280px;
+    height: 560px;
+    border-width: 12px;
+  }
+
+  .phone-mockup::before {
+    width: 120px;
+    height: 22px;
+  }
+
+  .phone-mockup::after {
+    left: -15px;
+    width: 3px;
+    height: 40px;
+    box-shadow: 0 60px 0 #2c2c2c;
   }
 }
