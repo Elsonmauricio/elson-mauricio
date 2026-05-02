@@ -1,5 +1,5 @@
 import React from 'react';
-import './App.css';
+import './main.css';
 import Header from './components/Header.tsx';
 import Footer from './components/Footer.tsx';
 import CertificationCard from './components/CertificationCard.tsx';
@@ -9,9 +9,9 @@ import SkillsSection from './sections/SkillsSection.tsx';
 import AnimationWrapper from './components/AnimationWrapper.tsx';
 import { certifications } from './data/Certifications.tsx';
 import AOS from 'aos';
-import 'aos/dist/aos.css';
-import Contato from './sections/Contacto.tsx'; 
+import 'aos/dist/aos.css'; 
 import ProjectsSection from './sections/ProjectsSection.tsx';
+import ContactSection from './sections/ContactSection.tsx';
 
 import { useEffect } from 'react';
 
@@ -56,10 +56,11 @@ function App() {
             </div>
           </section>
         </AnimationWrapper>
-
-         <AnimationWrapper delay={0.3}>
-          <Contato />
+        
+        <AnimationWrapper delay={0.4}>
+          <ContactSection />
         </AnimationWrapper>
+
       </main>
       
       <Footer />

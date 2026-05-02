@@ -1,25 +1,25 @@
 import React from "react";
-import "./AboutSection.css";
 
 const AboutSection = () => {
   return (
     <section className="about-section" id="sobre">
-      <div data-aos="zoom-out-right" data-aos-delay={300} className="profile">
-        <div className="image-box">
-          <img src="./Imagem WhatsApp 2025-04-23 às 01.47.21_3dddefc0.jpg" alt="profile" />
+      <div data-aos="zoom-out-right" data-aos-delay={300} className="about-left-column">
+        <div className="about-header">
+          <h2>Sobre Mim</h2>
+          <p className="about-subtitle">Construindo bases sólidas para o futuro digital</p>
+        </div>
+        <div className="profile">
+          <div className="image-box">
+            <img src="./perfil.jpeg" alt="profile" />
+          </div>
         </div>
       </div>
 
       <div className="about-content">
-        <h2>Sobre Mim</h2>
         <p>
-          Um profissional apaixonado por tecnologia e aprendizado contínuo.
-          Este portfólio mostra minhas certificações, projetos e habilidades adquiridas
-          através de muito estudo e dedicação.<br></br>
-          Um desenvolvedor que ama o que faz por tecnologia e resolução de
-          problemas desenvolvo soluções eficientes e escaláveis para desafios
-          reais. Busco sempre inovar e aprimorar minhas habilidades, criando
-          projetos que impactam positivamente usuários e negócios.
+          Chamo-me Elson Maurício — desenvolvedor fullstack em uma jornada profissional, com olhar atento à arquitetura e paixão por resolver problemas com código limpo. Natural de Luanda, trago a perseverança e a criatividade da minha terra para cada projeto que construo e cada desafio técnico que abraço.
+          <br /><br />
+          Acredito que grandes carreiras começam com projetos feitos com alma e dedicação. É essa mentalidade que aplico em cada repositório, cada deploy e cada linha de código — sempre com foco em aprender, construir e evoluir.
         </p>
         <div className="personal-info">
           <p>

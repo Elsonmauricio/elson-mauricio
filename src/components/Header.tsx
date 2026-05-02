@@ -1,22 +1,27 @@
-import React from 'react';
-import './Header.css';
+import React, { useState } from 'react';
 
-const Header = () => {
+const Header: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
     <header className="portfolio-header">
-      <div className="header-left">
-        <h1>Portfólio</h1>
-        <p>Uma coleção das minhas conquistas e aprendizados</p>
+      <div className="logo-container">
+        <p>EM.</p>
       </div>
-      {/* <div className="header-center">
-        {/* Substitua pelo seu logotipo */}
-        {/* <img src="/logo.png" alt="Meu Logotipo" className="logo" />
-      </div> */} 
-      <nav className="header-right main-nav">
-        <a href="#sobre">Sobre</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#certificacoes">Certificações</a>
-        <a href="#contact">Contacto</a>
+
+      <button className="nav-toggle" onClick={toggleMenu} aria-label="Abrir menu">
+        {isMenuOpen ? '✕' : '☰'}
+      </button>
+
+      <nav className={`main-nav ${isMenuOpen ? 'active' : ''}`}>
+        <a href="#home" onClick={closeMenu}>Home</a>
+        <a href="#sobre" onClick={closeMenu}>Sobre</a>
+        <a href="#projetos" onClick={closeMenu}>Projetos</a>
+        <a href="#experiencia" onClick={closeMenu}>Experiência</a>
+        <a href="#contato" onClick={closeMenu}>Contato</a>
       </nav>
     </header>
   );

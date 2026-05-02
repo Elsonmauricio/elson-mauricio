@@ -1,79 +1,43 @@
-// import React from 'react';
-// import { motion } from 'framer-motion'; // Importe o motion
-// import './SkillsSection.css';
-
-// interface Skill {
-//   name: string;
-//   image: string;
-// }
-
-// const SkillsSection = () => {
-//   const skills: Skill[] = [
-//     { name: 'React', image: '/react.svg' },
-//     { name: 'Java', image: '/java.svg' },
-//     { name: 'CSS', image: '/css3.svg' },
-//     { name: 'C++', image: '/c++.svg' },
-//     { name: 'HTML', image: '/html5.svg' },
-//     { name: 'Python', image: '/python.png' },
-//     { name: 'Github', image: '/github.svg' },
-//     { name: 'AWS', image: '/aws.svg' },
-//     { name: 'Typescript', image: 'typescript.svg' },
-//     { name: 'JavaScript', image: '/javascript.svg' },
-//     { name: 'MySQL', image: '/mysql.svg' },
-//   ];
-
-//   return (
-//     <section className="skills-section" id="habilidades">
-//       <h2>Minhas Habilidades</h2>
-//       <div className="skills-container">
-//         {skills.map((skill, index) => (
-//           // Adicione o motion.div aqui envolvendo cada item
-//           <motion.div
-//             key={index}
-//             className="skill-item"
-//             initial={{ opacity: 0, y: 30 }}
-//             whileInView={{ opacity: 1, y: 0 }}
-//             viewport={{ once: true, margin: "-100px" }}
-//             transition={{ 
-//               duration: 0.6, 
-//               delay: index * 0.1 
-//             }}
-//           >
-//             <img src={skill.image} alt={skill.name} className="skill-icon" />
-//             <span>{skill.name}</span>
-//           </motion.div>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default SkillsSection;
-
-// SkillsSection.tsx
 import React from 'react';
 import { motion } from 'framer-motion';
-import './SkillsSection.css';
 
 interface Skill {
   name: string;
   image: string;
+  useCase: string;
 }
 
 const SkillsSection = () => {
   const skills: Skill[] = [
-   { name: 'React', image: '/react.svg' },
-    { name: 'Java', image: '/java.svg' },
-    { name: 'CSS', image: '/css3.svg' },
-    { name: 'C++', image: '/c++.svg' },
-    { name: 'HTML', image: '/html5.svg' },
-    { name: 'Python', image: '/python.png' },
-    { name: 'Github', image: '/github.svg' },
-    { name: 'AWS', image: '/aws.svg' },
-    { name: 'Elixir', image: '/Elixir-phoenix.svg' },
-    { name: 'Typescript', image: 'typescript.svg' },
-    { name: 'JavaScript', image: '/javascript.svg' },
-    { name: 'MySQL', image: '/mysql.svg' },
+    { name: 'React', image: '/react.svg', useCase: 'Frontend' },
+    { name: 'Java', image: '/java.svg', useCase: 'Backend' },
+    { name: 'CSS', image: '/css3.svg', useCase: 'Estilização' },
+    { name: 'C++', image: '/c++.svg', useCase: 'Sistemas' },
+    { name: 'HTML', image: '/html5.svg', useCase: 'Estrutura' },
+    { name: 'Python', image: '/python.png', useCase: 'Backend / Data' },
+    { name: 'Github', image: '/github.svg', useCase: 'Controle de Versão' },
+    { name: 'AWS', image: '/aws.svg', useCase: 'Cloud' },
+    { name: 'Elixir', image: '/Elixir-phoenix.svg', useCase: 'Backend' },
+    { name: 'Typescript', image: '/typescript.svg', useCase: 'Linguagem' },
+    { name: 'JavaScript', image: '/javascript.svg', useCase: 'Linguagem' },
+    { name: 'MySQL', image: '/mysql.svg', useCase: 'Banco de Dados' },
+    { name: 'Firebase', image: '/firebase.png', useCase: 'Cloud / Auth' },
+    { name: 'Supabase', image: '/supabase.svg.png', useCase: 'Cloud / DB' },
+  ];
+
+  const specialties = [
+    {
+      title: "Arquitetura & Cloud",
+      description: "Desenho de sistemas escaláveis, microsserviços, serverless e Docker. Experiência sólida com fundamentos de Cloud (Firebase/AWS) e infraestrutura como código."
+    },
+    {
+      title: "Engenharia de Software",
+      description: "Desenvolvimento fullstack moderno. Aplicação de Programação Orientada a Objetos (POO) e Clean Code para criar sistemas modulares e de fácil manutenção."
+    },
+    {
+      title: "Entrega & Metodologia",
+      description: "Foco em agilidade (Scrum/Kanban). Organização de fluxos de trabalho eficientes, com foco em entregas iterativas, revisões de código e documentação clara."
+    }
   ];
 
   return (
@@ -89,6 +53,10 @@ const SkillsSection = () => {
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
             <img src={skill.image} alt={skill.name} className="skill-icon" />
+            <div className="skill-tooltip">
+              <span className="skill-tooltip-name">{skill.name}</span>
+              <span className="skill-tooltip-usecase">{skill.useCase}</span>
+            </div>
           </motion.div>
         ))}
       </div>
@@ -96,6 +64,25 @@ const SkillsSection = () => {
       <div className="central-symbol">
         <div className="glow-circle">
           <span className="symbol">Habilidades</span> {/* ou outro símbolo personalizado */}
+        </div>
+      </div>
+
+      <div className="specialties-container">
+        <h3 className="specialties-title">Especialidades</h3>
+        <div className="specialties-grid">
+          {specialties.map((spec, index) => (
+            <motion.div 
+              key={index} 
+              className="specialty-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <h4>{spec.title}</h4>
+              <p>{spec.description}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
