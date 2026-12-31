@@ -130,7 +130,7 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
    PROJETOS (ESTILO CASE STUDY)
    ========================================================================== */
 .projects-container { display: flex; flex-direction: column; gap: 6rem; }
-.project-card { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.project-card { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .project-card:nth-child(even) { direction: rtl; }
 .project-card:nth-child(even) .project-info { direction: ltr; }
 
@@ -143,8 +143,18 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   aspect-ratio: 16 / 10;
   position: relative;
   min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.project-image { width: 100%; height: auto; display: block; transition: transform 0.8s ease; }
+
+.project-image { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  display: block; 
+  transition: transform 0.8s ease; 
+}
 .project-card:hover .project-image { transform: scale(1.03); }
 
 /* Estilização do Mockup de Telefone */
@@ -167,31 +177,8 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   z-index: 1;
   display: flex;
   justify-content: center;
-}
-
-/* Detalhes físicos: Botões laterais */
-.phone-mockup::after {
-  content: "";
-  position: absolute;
-  left: -19px;
-  top: 100px;
-  width: 3px;
-  height: 60px;
-  background: #2c2c2c;
-  border-radius: 2px 0 0 2px;
-  box-shadow: 0 80px 0 #2c2c2c; /* Segundo botão */
-}
-
-/* Reflexo na tela */
-.phone-reflection {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
-  pointer-events: none;
-  z-index: 3;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .phone-screen {
@@ -201,6 +188,12 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   border-radius: 30px;
   overflow: hidden;
   position: relative;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.phone-screen::-webkit-scrollbar {
+  display: none;
 }
 
 .project-live-preview {
@@ -208,9 +201,23 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   height: 100%;
   border: none;
   background: #fff;
+  display: block;
+  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.project-live-preview::-webkit-scrollbar {
+  display: none;
 }
 
 .project-role { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); font-weight: 700; margin-bottom: 0.5rem; display: block; }
+.project-info { 
+  max-width: 500px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  flex: 1;
+}
 .project-info h3 { font-size: 2rem; margin-bottom: 1.5rem; overflow-wrap: break-word; word-wrap: break-word; }
 .project-details {
   max-width: 100%;
@@ -496,6 +503,7 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   .project-card {
     grid-template-columns: 1fr;
     gap: 3rem;
+    align-items: center;
   }
 }
 
