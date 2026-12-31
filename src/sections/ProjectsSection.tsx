@@ -40,6 +40,18 @@ const ProjectsSection = () => {
       repoLink: "https://github.com/Elsonmauricio/Solve-Edu",
       tags: ["React 18", "Node.js", "TypeScript", "Tailwind CSS", "Supabase", "Prisma ORM", "Auth0", "PayPal SDK", "PostgreSQL", "JWT", "API REST"]
     },
+    {
+      title: "Arisa Express",
+      role: "Desenvolvedor Full Stack",
+      problem: "Os clientes enfrentavam dificuldades em encontrar um serviço de entregas expresso rápido, confiável e com rastreio em tempo real entre Angola e Portugal, gerando atrasos e falta de transparência nas encomendas.",
+      solution: "Uma plataforma logística internacional que permite aos clientes fazer encomendas, acompanhar o estado da entrega em tempo real, solicitar orçamentos e gerir pagamentos de forma simples e segura. Inclui painel administrativo, gestão de leads, exportações, notificações via WhatsApp/SMS e autenticação com JWT.",
+      technicalDecisions: "Monorepo dividido em frontend (React 18 + Vite + Tailwind CSS + Framer Motion + Three.js/@react-three/fiber + React Router 6 + Vitest) e backend (Express 4 + TypeScript 5 + Firebase Admin SDK/Firestore + JWT access+refresh tokens + Zod validação + Winston logs + Nodemailer + PDFKit + Twilio/Mock SMS). Autenticação com refresh token em single-flight, RBAC (ADMIN/OPERATOR), rate limiting, audit log e upload de comprovantes de pagamento com multer.",
+      impact: "Ligou Angola a Portugal com um serviço de entregas expresso completo: rastreio público por código, painel admin com estatísticas, batch status updates, exportações CSV/backup, pipeline de leads, notificações e envio de etiquetas em PDF.",
+      image: "/project1/Home.png",
+      liveLink: "https://www.arisa-express.com",
+      repoLink: "https://github.com/Elsonmauricio/ARISA-EXPRESS",
+      tags: ["React 18", "Vite", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Lenis", "Three.js", "@react-three/fiber", "React Router 6", "Vitest", "Express 4", "Firebase Firestore", "Firebase Admin SDK", "JWT", "Zod", "Winston", "bcryptjs", "Nodemailer", "PDFKit", "multer", "helmet", "cors", "express-rate-limit", "Node.js", "Vercel"]
+    },
     // Adicione mais objetos aqui para mais projetos
   ];
 
