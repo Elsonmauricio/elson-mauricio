@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../i18n/LanguageContext.tsx';
 
@@ -18,6 +18,36 @@ interface Project {
 
 const ProjectsSection = () => {
   const { t } = useLanguage();
+  const [iframeFailed, setIframeFailed] = useState<Record<string, boolean>>({});
+
+  // Timeout de fallback: se o iframe não carregar em 5s, mostrar a imagem
+  React.useEffect(() => {
+    const timers: Record<string, NodeJS.Timeout> = {};
+    projects.forEach(project => {
+      if (project.liveLink) {
+        timers[project.title] = setTimeout(() => {
+          setIframeFailed(prev => {
+            if (prev[project.title] === undefined) {
+              return { ...prev, [project.title]: true };
+            }
+            return prev;
+          });
+        }, 5000);
+      }
+    });
+    return () => {
+      Object.values(timers).forEach(t => clearTimeout(t));
+    };
+  }, []);
+
+  const handleIframeError = (title: string) => {
+    setIframeFailed(prev => ({ ...prev, [title]: true }));
+  };
+
+  const handleIframeLoad = (title: string) => {
+    setIframeFailed(prev => ({ ...prev, [title]: false }));
+    // Cancelar o timeout se carregou
+  };
   const projects: Project[] = [
     {
       title: "Flyfast",
@@ -53,7 +83,6 @@ const ProjectsSection = () => {
       image: "/project1/Home.png",
       liveLink: "https://www.arisa-express.com",
       repoLink: "https://github.com/Elsonmauricio/ARISA-EXPRESS",
-      useImagePreview: true,
       tags: ["React 18", "Vite", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Lenis", "Three.js", "@react-three/fiber", "React Router 6", "Vitest", "Express 4", "Firebase Firestore", "Firebase Admin SDK", "JWT", "Zod", "Winston", "bcryptjs", "Nodemailer", "PDFKit", "multer", "helmet", "cors", "express-rate-limit", "Node.js", "Vercel"]
     },
     // Adicione mais objetos aqui para mais projetos
@@ -73,8 +102,8 @@ const ProjectsSection = () => {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             whileHover={{ y: -10 }}
           >
-            <div className={project.liveLink && !project.useImagePreview ? "project-mockup-container" : "project-image-container"}>
-              {project.liveLink && !project.useImagePreview ? (
+            <div className={project.liveLink && !project.useImagePreview && !iframeFailed[project.title] ? "project-mockup-container" : "project-image-container"}>
+              {project.liveLink && !project.useImagePreview && !iframeFailed[project.title] ? (
                 <div className="phone-mockup">
                   <div className="phone-screen">
                     <div className="phone-reflection"></div>
@@ -84,6 +113,8 @@ const ProjectsSection = () => {
                       className="project-live-preview"
                       loading="lazy"
                       sandbox="allow-scripts allow-same-origin"
+                      onLoad={() => handleIframeLoad(project.title)}
+                      onError={() => handleIframeError(project.title)}
                     />
                   </div>
                 </div>
