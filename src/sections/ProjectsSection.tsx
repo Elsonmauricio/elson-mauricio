@@ -12,6 +12,7 @@ interface Project {
   liveLink?: string;
   repoLink?: string;
   tags: string[];
+  useImagePreview?: boolean;
 }
 
 const ProjectsSection = () => {
@@ -50,6 +51,7 @@ const ProjectsSection = () => {
       image: "/project1/Home.png",
       liveLink: "https://www.arisa-express.com",
       repoLink: "https://github.com/Elsonmauricio/ARISA-EXPRESS",
+      useImagePreview: true,
       tags: ["React 18", "Vite", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Lenis", "Three.js", "@react-three/fiber", "React Router 6", "Vitest", "Express 4", "Firebase Firestore", "Firebase Admin SDK", "JWT", "Zod", "Winston", "bcryptjs", "Nodemailer", "PDFKit", "multer", "helmet", "cors", "express-rate-limit", "Node.js", "Vercel"]
     },
     // Adicione mais objetos aqui para mais projetos
@@ -69,8 +71,8 @@ const ProjectsSection = () => {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             whileHover={{ y: -10 }}
           >
-            <div className={project.liveLink ? "project-mockup-container" : "project-image-container"}>
-              {project.liveLink ? (
+            <div className={project.liveLink && !project.useImagePreview ? "project-mockup-container" : "project-image-container"}>
+              {project.liveLink && !project.useImagePreview ? (
                 <div className="phone-mockup">
                   <div className="phone-screen">
                     <div className="phone-reflection"></div>

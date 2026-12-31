@@ -192,7 +192,7 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
 }
 
 .project-role { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); font-weight: 700; margin-bottom: 0.5rem; display: block; }
-.project-info h3 { font-size: 2rem; margin-bottom: 1.5rem; }
+.project-info h3 { font-size: 2rem; margin-bottom: 1.5rem; overflow-wrap: break-word; word-wrap: break-word; }
 .project-details h4 { font-size: 0.9rem; color: var(--text-main); margin: 1.5rem 0 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
 .project-details p { 
   color: var(--text-dim); 
@@ -202,6 +202,10 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   border-left: 2px solid var(--border-light);
   padding-left: 1rem;
   transition: var(--transition);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.6;
 }
 
 /* ==========================================================================
