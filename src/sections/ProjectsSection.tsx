@@ -38,6 +38,7 @@ const ProjectsSection = () => {
     return () => {
       Object.values(timers).forEach(t => clearTimeout(t));
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleIframeError = (title: string) => {
