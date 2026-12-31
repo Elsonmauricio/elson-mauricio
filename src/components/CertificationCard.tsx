@@ -34,7 +34,7 @@ const CertificationCard = ({ certification }: CertificationCardProps) => {
       <div className="certification-details">
         <h3>{certification.title}</h3>
         <p className="issuer">{certification.issuer}</p>
-        <p className="date">{t('projects', 'decisoes')} em: {certification.date}</p>
+        <p className="date">{t('certifications', 'issuedIn')}: {certification.date}</p>
         {certification.link && (
           <a 
             href={certification.link} 

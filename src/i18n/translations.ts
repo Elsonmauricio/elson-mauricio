@@ -67,6 +67,7 @@ export const translations: Record<Language, Translations> = {
     },
     home: {
       title: 'Elson Mauricio',
+      subtitle: 'Fornecendo soluções de Full Stack personalizadas que',
       highlight: 'se destacam',
     },
     about: {
@@ -76,6 +77,7 @@ export const translations: Record<Language, Translations> = {
       name: 'Nome:',
       location: 'Localização:',
       interests: 'Interesses:',
+      interestsList: 'Tecnologia, Desenvolvimento, Aprendizado',
     },
     skills: {
       title: 'Habilidades',
@@ -126,9 +128,9 @@ export const translations: Record<Language, Translations> = {
       verOnline: 'Ver Online',
       github: 'GitHub',
     },
-    certifications: {
-      title: 'Certificações',
-    },
+  work: {
+    title: 'Professional Trajectory',
+  },
     contact: {
       title: 'Vamos dar vida à sua ideia juntos?',
       subtitle: 'Estou sempre aberto a novas oportunidades, colaborações e projetos criativos.',
@@ -154,6 +156,7 @@ export const translations: Record<Language, Translations> = {
     },
     home: {
       title: 'Elson Mauricio',
+      subtitle: 'Providing customized Full Stack solutions that',
       highlight: 'stand out',
     },
     about: {
@@ -163,6 +166,7 @@ export const translations: Record<Language, Translations> = {
       name: 'Name:',
       location: 'Location:',
       interests: 'Interests:',
+      interestsList: 'Technology, Development, Learning',
     },
     skills: {
       title: 'Skills',
@@ -213,9 +217,10 @@ export const translations: Record<Language, Translations> = {
       verOnline: 'View Online',
       github: 'GitHub',
     },
-    certifications: {
-      title: 'Certifications',
-    },
+  certifications: {
+    title: 'Certifications',
+    issuedIn: 'Issued on',
+  },
     contact: {
       title: 'Let\'s bring your idea to life together?',
       subtitle: 'I am always open to new opportunities, collaborations and creative projects.',

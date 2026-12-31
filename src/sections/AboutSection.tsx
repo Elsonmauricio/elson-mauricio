@@ -28,8 +28,7 @@ const AboutSection = () => {
             <strong>{t('about', 'location')}</strong> Castelo branco, Fundão
           </p>
           <p>
-            <strong>{t('about', 'interests')}</strong> Tecnologia, Desenvolvimento,
-            Aprendizado
+            <strong>{t('about', 'interests')}</strong> {t('about', 'interestsList')}
           </p>
         </div>
       </div>

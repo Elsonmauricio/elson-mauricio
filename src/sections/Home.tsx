@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import './Home.css';
@@ -21,7 +21,7 @@ function Home() {
             </text>
           </svg>
           <h1 data-aos="zoom-in-up">
-            Fornecendo soluções de Full Stack personalizadas que <span>{t('home', 'highlight')}</span>
+            {t('home', 'subtitle')} <span>{t('home', 'highlight')}</span>
           </h1>
         </div>
       </div>

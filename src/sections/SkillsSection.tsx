@@ -9,7 +9,7 @@ interface Skill {
 }
 
 const SkillsSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const skills: Skill[] = [
     { name: 'React', image: '/react.svg', useCase: 'Frontend' },
@@ -28,18 +28,31 @@ const SkillsSection = () => {
     { name: 'Supabase', image: '/supabase.svg.png', useCase: 'Cloud / DB' },
   ];
 
-  const specialties = [
+  const specialties = language === 'pt' ? [
     {
       title: "Arquitetura & Cloud",
-      description: "Desenho de sistemas escaláveis, microsserviços, serverless e Docker. Experiência sólida com fundamentos de Cloud (Firebase/AWS) e infraestrutura como código.",
+      description: "Desenho de sistemas escaláveis, microsserviços, serverless e Docker. Experiência sólida com fundamentos de Cloud (Firebase/AWS) e infraestrutura como código."
     },
     {
       title: "Engenharia de Software",
-      description: "Desenvolvimento fullstack moderno. Aplicação de Programação Orientada a Objetos (POO) e Clean Code para criar sistemas modulares e de fácil manutenção.",
+      description: "Desenvolvimento fullstack moderno. Aplicação de Programação Orientada a Objetos (POO) e Clean Code para criar sistemas modulares e de fácil manutenção."
     },
     {
       title: "Entrega & Metodologia",
-      description: "Foco em agilidade (Scrum/Kanban). Organização de fluxos de trabalho eficientes, com foco em entregas iterativas, revisões de código e documentação clara.",
+      description: "Foco em agilidade (Scrum/Kanban). Organização de fluxos de trabalho eficientes, com foco em entregas iterativas, revisões de código e documentação clara."
+    }
+  ] : [
+    {
+      title: "Architecture & Cloud",
+      description: "Design of scalable systems, microservices, serverless and Docker. Solid experience with Cloud fundamentals (Firebase/AWS) and infrastructure as code."
+    },
+    {
+      title: "Software Engineering",
+      description: "Modern fullstack development. Application of Object-Oriented Programming (OOP) and Clean Code to create modular and maintainable systems."
+    },
+    {
+      title: "Delivery & Methodology",
+      description: "Focus on agility (Scrum/Kanban). Organization of efficient workflows, with focus on iterative deliveries, code reviews and clear documentation."
     }
   ];
 
