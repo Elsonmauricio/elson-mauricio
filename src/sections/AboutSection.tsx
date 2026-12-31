@@ -1,12 +1,15 @@
 import React from "react";
+import { useLanguage } from "../i18n/LanguageContext.tsx";
 
 const AboutSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section className="about-section" id="sobre">
       <div data-aos="zoom-out-right" data-aos-delay={300} className="about-left-column">
         <div className="about-header">
-          <h2>Sobre Mim</h2>
-          <p className="about-subtitle">Construindo bases sólidas para o futuro digital</p>
+          <h2>{t('about', 'title')}</h2>
+          <p className="about-subtitle">{t('about', 'subtitle')}</p>
         </div>
         <div className="profile">
           <div className="image-box">
@@ -16,20 +19,16 @@ const AboutSection = () => {
       </div>
 
       <div className="about-content">
-        <p>
-          Chamo-me Elson Maurício — desenvolvedor fullstack em uma jornada profissional, com olhar atento à arquitetura e paixão por resolver problemas com código limpo. Natural de Luanda, trago a perseverança e a criatividade da minha terra para cada projeto que construo e cada desafio técnico que abraço.
-          <br /><br />
-          Acredito que grandes carreiras começam com projetos feitos com alma e dedicação. É essa mentalidade que aplico em cada repositório, cada deploy e cada linha de código — sempre com foco em aprender, construir e evoluir.
-        </p>
+        <p dangerouslySetInnerHTML={{ __html: t('about', 'bio') }} />
         <div className="personal-info">
           <p>
-            <strong>Nome:</strong> Elson Domingos Leitão Mauricio
+            <strong>{t('about', 'name')}</strong> Elson Domingos Leitão Mauricio
           </p>
           <p>
-            <strong>Localização:</strong> Castelo branco, Fundão
+            <strong>{t('about', 'location')}</strong> Castelo branco, Fundão
           </p>
           <p>
-            <strong>Interesses:</strong> Tecnologia, Desenvolvimento,
+            <strong>{t('about', 'interests')}</strong> Tecnologia, Desenvolvimento,
             Aprendizado
           </p>
         </div>

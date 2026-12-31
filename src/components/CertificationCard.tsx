@@ -1,5 +1,6 @@
 import React from 'react';
 import './CertificationCard.css';
+import { useLanguage } from '../i18n/LanguageContext.tsx';
 
 interface Certification {
   title: string;
@@ -14,6 +15,8 @@ interface CertificationCardProps {
 }
 
 const CertificationCard = ({ certification }: CertificationCardProps) => {
+  const { t } = useLanguage();
+
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     e.currentTarget.src = process.env.PUBLIC_URL + '/cert-placeholder.png';
   };
@@ -31,7 +34,7 @@ const CertificationCard = ({ certification }: CertificationCardProps) => {
       <div className="certification-details">
         <h3>{certification.title}</h3>
         <p className="issuer">{certification.issuer}</p>
-        <p className="date">Emitido em: {certification.date}</p>
+        <p className="date">{t('projects', 'decisoes')} em: {certification.date}</p>
         {certification.link && (
           <a 
             href={certification.link} 
@@ -39,7 +42,7 @@ const CertificationCard = ({ certification }: CertificationCardProps) => {
             rel="noopener noreferrer"
             className="view-btn"
           >
-            Ver Certificado
+            {t('projects', 'verOnline')}
           </a>
         )}
       </div>

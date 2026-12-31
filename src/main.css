@@ -36,7 +36,6 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
   border-bottom: 1px solid var(--border-light);
   transition: var(--transition);
 }
-
 .logo {
   height: 40px;
   width: auto;
@@ -45,6 +44,25 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
 .main-nav {
   display: flex;
   gap: 2rem;
+}
+
+.language-switcher {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-left: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  opacity: 0.7;
+}
+
+.language-switcher:hover {
+  opacity: 1;
+  color: var(--accent-blue);
 }
 
 .nav-toggle {
@@ -513,9 +531,29 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
     padding: 0.6rem 1.2rem;
   }
 
-  .logo {
-    height: 24px;
-  }
+.logo {
+  height: 40px;
+  width: auto;
+}
+
+.language-switcher {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-left: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  opacity: 0.7;
+}
+
+.language-switcher:hover {
+  opacity: 1;
+  color: var(--accent-blue);
+}
 
   .nav-toggle {
     display: block;
@@ -567,6 +605,11 @@ h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; background: lin
     width: 3px;
     height: 40px;
     box-shadow: 0 60px 0 #2c2c2c;
+  }
+
+  .language-switcher {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
   }
 }
 

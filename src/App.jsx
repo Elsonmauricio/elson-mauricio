@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './main.css';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext.tsx';
 import Header from './components/Header.tsx';
 import Footer from './components/Footer.tsx';
 import CertificationCard from './components/CertificationCard.tsx';
@@ -13,10 +14,8 @@ import 'aos/dist/aos.css';
 import ProjectsSection from './sections/ProjectsSection.tsx';
 import ContactSection from './sections/ContactSection.tsx';
 
-import { useEffect } from 'react';
-
-
-function App() {
+function AppContent() {
+  const { t } = useLanguage();
 
   useEffect(() => {
     AOS.init({ duration: 1200 });
@@ -45,7 +44,7 @@ function App() {
 
         <AnimationWrapper delay={0.4}>
           <section id="certificacoes">
-            <h2> Certificações</h2>
+            <h2>{t('certifications', 'title')}</h2>
             <div className="certifications-grid">
               {certifications.map((certification) => (
                 <CertificationCard 
@@ -65,6 +64,14 @@ function App() {
       
       <Footer />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }
 

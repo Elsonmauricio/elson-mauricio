@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../i18n/LanguageContext.tsx';
 
 interface Project {
   title: string;
@@ -16,6 +17,7 @@ interface Project {
 }
 
 const ProjectsSection = () => {
+  const { t } = useLanguage();
   const projects: Project[] = [
     {
       title: "Flyfast",
@@ -59,7 +61,7 @@ const ProjectsSection = () => {
 
   return (
     <section className="projects-section" id="projetos">
-      <h2 data-aos="fade-down">Meus Projetos</h2>
+      <h2 data-aos="fade-down">{t('projects', 'title')}</h2>
       <div className="projects-container">
         {projects.map((project, index) => (
           <motion.div
@@ -94,16 +96,16 @@ const ProjectsSection = () => {
               <h3>{project.title}</h3>
               
               <div className="project-details">
-                <h4>O Desafio</h4>
+                <h4>{t('projects', 'desafio')}</h4>
                 <p>{project.problem}</p>
                 
-                <h4>A Solução</h4>
+                <h4>{t('projects', 'solucao')}</h4>
                 <p>{project.solution}</p>
                 
-                <h4>Decisões Técnicas</h4>
+                <h4>{t('projects', 'decisoes')}</h4>
                 <p>{project.technicalDecisions}</p>
 
-                <h4>Impacto</h4>
+                <h4>{t('projects', 'impacto')}</h4>
                 <p>{project.impact}</p>
               </div>
 
@@ -115,12 +117,12 @@ const ProjectsSection = () => {
               <div className="links-container">
                 {project.liveLink && (
                   <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="project-link live">
-                    Ver Online
+                    {t('projects', 'verOnline')}
                   </a>
                 )}
                 {project.repoLink && (
                   <a href={project.repoLink} target="_blank" rel="noopener noreferrer" className="project-link repo">
-                    GitHub
+                    {t('projects', 'github')}
                   </a>
                 )}
               </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../i18n/LanguageContext.tsx';
 
 interface Skill {
   name: string;
@@ -8,6 +9,8 @@ interface Skill {
 }
 
 const SkillsSection = () => {
+  const { t } = useLanguage();
+
   const skills: Skill[] = [
     { name: 'React', image: '/react.svg', useCase: 'Frontend' },
     { name: 'Java', image: '/java.svg', useCase: 'Backend' },
@@ -28,15 +31,15 @@ const SkillsSection = () => {
   const specialties = [
     {
       title: "Arquitetura & Cloud",
-      description: "Desenho de sistemas escaláveis, microsserviços, serverless e Docker. Experiência sólida com fundamentos de Cloud (Firebase/AWS) e infraestrutura como código."
+      description: "Desenho de sistemas escaláveis, microsserviços, serverless e Docker. Experiência sólida com fundamentos de Cloud (Firebase/AWS) e infraestrutura como código.",
     },
     {
       title: "Engenharia de Software",
-      description: "Desenvolvimento fullstack moderno. Aplicação de Programação Orientada a Objetos (POO) e Clean Code para criar sistemas modulares e de fácil manutenção."
+      description: "Desenvolvimento fullstack moderno. Aplicação de Programação Orientada a Objetos (POO) e Clean Code para criar sistemas modulares e de fácil manutenção.",
     },
     {
       title: "Entrega & Metodologia",
-      description: "Foco em agilidade (Scrum/Kanban). Organização de fluxos de trabalho eficientes, com foco em entregas iterativas, revisões de código e documentação clara."
+      description: "Foco em agilidade (Scrum/Kanban). Organização de fluxos de trabalho eficientes, com foco em entregas iterativas, revisões de código e documentação clara.",
     }
   ];
 
@@ -54,8 +57,8 @@ const SkillsSection = () => {
           >
             <img src={skill.image} alt={skill.name} className="skill-icon" />
             <div className="skill-tooltip">
-              <span className="skill-tooltip-name">{skill.name}</span>
-              <span className="skill-tooltip-usecase">{skill.useCase}</span>
+              <span className="skill-tooltip-name">{t('skills', 'skillName', skill.name)}</span>
+              <span className="skill-tooltip-usecase">{t('skills', 'useCase', skill.useCase)}</span>
             </div>
           </motion.div>
         ))}
@@ -63,12 +66,12 @@ const SkillsSection = () => {
 
       <div className="central-symbol">
         <div className="glow-circle">
-          <span className="symbol">Habilidades</span> {/* ou outro símbolo personalizado */}
+          <span className="symbol">{t('skills', 'title')}</span>
         </div>
       </div>
 
       <div className="specialties-container">
-        <h3 className="specialties-title">Especialidades</h3>
+        <h3 className="specialties-title">{t('skills', 'specialties')}</h3>
         <div className="specialties-grid">
           {specialties.map((spec, index) => (
             <motion.div 
